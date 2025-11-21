@@ -1,0 +1,29 @@
+{
+  "name": "marko-vite-express-example",
+  "description": "Sample app that demonstrates the power of building UI components using Marko, Vite, and Express",
+  "version": "1.0.0",
+  "dependencies": {
+    "compression": "1.8.1",
+    "express": "5.1.0",
+    "marko": "6.0.114",
+    "raptor-pubsub": "1.0.5"
+  },
+  "devDependencies": {
+    "@marko/compiler": "5.39.42",
+    "@marko/vite": "5.3.9",
+    "cross-env": "10.1.0",
+    "marked": "17.0.1",
+    "rimraf": "6.1.2",
+    "vite": "7.2.4"
+  },
+  "private": true,
+  "scripts": {
+    "build": "rimraf dist && npm run build:server && npm run build:client",
+    "build:client": "cross-env NODE_ENV=production vite build",
+    "build:server": "cross-env NODE_ENV=production vite build --ssr src/index.js",
+    "dev": "node --enable-source-maps index.js",
+    "dev:inspect": "node --inspect --enable-source-maps index.js",
+    "start": "cross-env NODE_ENV=production node --enable-source-maps index.js"
+  },
+  "type": "module"
+}
